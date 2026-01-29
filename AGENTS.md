@@ -24,7 +24,7 @@ src/
 │   └── expose.ts       # scf -p command implementation
 ├── lib/
 │   ├── cloudflared.ts   # Cloudflared process spawning/wrapping
-│   ├── config.ts        # Config file manager (~/.config/scf.conf)
+│   ├── config.ts        # Config file manager (~/.config/scf/config.toml)
 │   ├── logger.ts       # Colored console output via Chalk
 │   └── process.ts      # Process/PID management
 └── types/
@@ -80,9 +80,9 @@ const proc = Bun.spawn(['cloudflared', 'tunnel', '--url', url], {
 });
 ```
 
-### Config Management (~/.config/scf.conf)
+### Config Management (~/.config/scf/config.toml)
 - Use TOML or JSON format (TOML preferred for readability)
-- Config path: `~/.config/scf/scf.conf` for config, `tunnels.json` for state
+- Config path: `~/.config/scf/config.toml` for config, `tunnels.json` for state
 - Default to sensible values if config missing
 - Validate config values on load
 - Use type-safe getters/setters

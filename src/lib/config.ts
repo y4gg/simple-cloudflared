@@ -4,7 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import type { Config, TunnelInfo } from '../types/index.js';
 
 const CONFIG_DIR = join(homedir(), '.config', 'scf');
-const CONFIG_FILE = join(CONFIG_DIR, 'scf.conf');
+const CONFIG_FILE = join(CONFIG_DIR, 'config.toml');
 const TUNNELS_FILE = join(CONFIG_DIR, 'tunnels.json');
 
 class ConfigManager {
