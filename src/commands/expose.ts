@@ -14,10 +14,12 @@ function validatePort(port: string): number {
   return num;
 }
 
-async function exposeService(ports: string, background: boolean): Promise<void> {
+async function exposeService(ports: string | undefined, background: boolean): Promise<void> {
   const config = configManager.configValue;
+  
+  const actualPorts = ports || config.default_ports || '8080';
 
-  const portList = ports.split(',').map((p) => p.trim());
+  const portList = actualPorts.split(',').map((p) => p.trim());
   const validPorts = portList.map(validatePort);
 
   if (validPorts.length > 1 && !background) {
@@ -77,7 +79,7 @@ async function exposeService(ports: string, background: boolean): Promise<void> 
 
 export default new Command('expose')
   .description('Expose local service via Cloudflare tunnel')
-  .option('-p, --port <ports>', 'Port(s) to expose (comma-separated)', configManager.configValue.default_ports || '8080')
+  .option('-p, --port <ports>', 'Port(s) to expose (comma-separated)')
   .option('-b, --background', 'Run tunnel in background', false)
   .action(async (options) => {
     await exposeService(options.port, options.background);

@@ -9,9 +9,13 @@ const program = new Command();
 
 program.name('scf').description('Simple Cloudflared - Expose local services via Cloudflare tunnels').version('1.0.0');
 
-program.addCommand(exposeCommand);
+async function main(): Promise<void> {
+  await configManager.init();
+  program.addCommand(exposeCommand);
+  program.parse(process.argv);
+}
 
-program.parse(process.argv);
+main();
 
 async function cleanup(): Promise<void> {
   try {
@@ -25,7 +29,3 @@ async function cleanup(): Promise<void> {
 
 process.on('SIGINT', cleanup);
 process.on('SIGTERM', cleanup);
-
-(async () => {
-  await configManager.init();
-})();
